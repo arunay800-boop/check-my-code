@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<title>My diary</title>
+<h1>My diary</h1>
+<form method="post" action="/notes">
+  <label>New note <textarea name="body" required></textarea></label>
+  <button>Save</button>
+</form>
+<ul>
+{% for note in notes %}
+  <li><a href="/notes/{{ note.id }}">{{ note.body[:40] }}</a></li>
+{% endfor %}
+</ul>
+<form method="post" action="/logout"><button>Log out</button></form>
+<form method="post" action="/account/delete" onsubmit="return confirm('Delete your account and all your notes? This cannot be undone.')"><button>Delete my account</button></form>
+</html>
