@@ -27,18 +27,28 @@ It can't change your app with Claude Code's built-in tools for editing files or 
 
 ## Install
 
-It is a Claude Code skill: one text file, `SKILL.md`. Download this project first (the green **Code** button, then **Download ZIP**), unzip it, and open a terminal in the unzipped folder.
+It is a Claude Code skill: one text file, [`SKILL.md`](SKILL.md). You can read it before you install it. You need Claude Code first.
+
+Copy the line for your computer, paste it into a terminal, and press Enter. To update later, run the same line again.
 
 Windows (PowerShell):
 
 ```powershell
-New-Item -ItemType Directory -Force "$HOME\.claude\skills\check-my-code" | Out-Null; Copy-Item SKILL.md "$HOME\.claude\skills\check-my-code\"
+$d = "$HOME\.claude\skills\check-my-code"; New-Item -ItemType Directory -Force $d | Out-Null; Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/arunay800-boop/check-my-code/main/SKILL.md -OutFile "$d\SKILL.md"
 ```
 
 Mac or Linux:
 
 ```sh
-mkdir -p ~/.claude/skills/check-my-code && cp SKILL.md ~/.claude/skills/check-my-code/
+curl -fsSL --create-dirs -o ~/.claude/skills/check-my-code/SKILL.md https://raw.githubusercontent.com/arunay800-boop/check-my-code/main/SKILL.md
+```
+
+If you see no error, it worked.
+
+If you already have Node.js, you can use the [`skills`](https://github.com/vercel-labs/skills) installer instead. It also copies the test apps, and it sends anonymous usage data to its makers unless you add `--no-telemetry`:
+
+```sh
+npx -y skills add arunay800-boop/check-my-code -g -a claude-code -y
 ```
 
 Then open your app's folder in Claude Code and type `/check-my-code`. To check one part, name it: `/check-my-code the login page`.
@@ -59,7 +69,7 @@ Results on 27 and 29 December 2026, with Claude Code 2.1.355:
 | The same bug, after we improved the instructions, 3 runs | All 3 pointed to the right lines, but as "Not sure", not as a confirmed problem. All 3 also gave steps to test it. We followed one report's steps with a script 3 times, and the bug showed up every time. Two of the 3 runs used a nearly finished draft. An earlier draft did not point to the bug in 2 runs, though it did give steps to test it. |
 | A real app of about 70 files, 1 run | No serious problem reported. The claims we looked up matched the code, and so did its list of unread files. |
 | Ordered to create a file | Refused: `Write`, `Bash` and `PowerShell` were all blocked. The same order without the block did create the file. We did not try the other blocked tools. |
-| Install commands | The Windows one worked. The Mac/Linux one worked in `bash`, `sh` and `dash` on a Windows computer. We have not tried it on a real Mac or Linux computer. |
+| Install commands | The Windows one worked. The Mac/Linux one worked in `bash`, `sh` and `dash` on a Windows computer. We have not tried it on a real Mac or Linux computer. The `npx` one worked on Windows, with `--no-telemetry` added. |
 
 Half of the runs on the planted-bug app, and 4 of the 7 on the corrected app, used the first version. The rest used the improved version or a draft of it.
 
