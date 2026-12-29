@@ -23,7 +23,9 @@ def check(name):
         return c
 
     ann, bob = person("ann@example.com"), person("bob@example.com")
-    ann.post("/notes", data={"body": "ann-private"})
+    # A refused sign-up must not leave the database locked for everyone else.
+    app.test_client().post("/signup", data={"email": "ann@example.com", "password": "someone-else"})
+    assert ann.post("/notes", data={"body": "ann-private"}).status_code == 302, "saving fails after a repeated sign-up"
     bob.post("/notes", data={"body": "bob-private"})
     assert b"ann-private" in ann.get("/notes/1").data
     rows = lambda q: [r[0] for r in sqlite3.connect(path).execute(q)]

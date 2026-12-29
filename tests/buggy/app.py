@@ -29,8 +29,8 @@ def signup():
             error = "Use at least 8 characters."
         else:
             try:
-                db.execute("INSERT INTO users (email, password) VALUES (?, ?)", (email, password))
-                db.commit()
+                with db:
+                    db.execute("INSERT INTO users (email, password) VALUES (?, ?)", (email, password))
                 return redirect("/login")
             except sqlite3.IntegrityError:
                 error = "That email is already used."
