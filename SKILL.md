@@ -5,7 +5,7 @@ argument-hint: "[folder or part of the app to check]"
 context: fork
 background: false
 allowed-tools: Read Glob Grep
-disallowed-tools: Edit Write NotebookEdit Bash PowerShell Monitor Agent Artifact WebFetch WebSearch
+disallowed-tools: Edit Write NotebookEdit Bash PowerShell Monitor Agent Skill Artifact WebFetch WebSearch
 ---
 
 # Check my code
@@ -51,5 +51,7 @@ Write in the owner's language, in short everyday words. Explain any technical wo
 **What I did not check** – always say that you only read the code and did not run the app. Then name the files or parts you did not open, and anything that matters for this app that reading can't show. End with: "I'm an AI and can miss things." If the app handles payments, health, children, or other people's private data, add that a person who knows security should look at it before others use it.
 
 **To get it fixed** – one message the owner can paste to their AI, naming every "Fix first" problem with its file, including the ones after the first three, and asking for a test that fails before the fix and passes after. Leave this part out if there is nothing to fix first.
+
+**Want me to try it?** – only if this is an app that can be started on a computer. Write: "I only read the code. I can also start a copy of your app, with made-up people, and try to make things go wrong. That runs your app's code on this computer. I would leave out your secret files and your saved data. Want me to? Say yes, and I'll use the `try-my-app` skill." Don't start it yourself.
 
 Give no score, no grade, and no "safe", "secure" or "ready". Say what you found and what you didn't look at, and let the owner decide.
