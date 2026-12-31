@@ -1,6 +1,6 @@
 ---
 name: check-my-code
-description: Use when someone who can't easily read code asks whether an app or a change an AI made is okay, safe to share, or really finished, asks what they should check themselves, wants only a new change checked, or is about to let real people use the app. This skill can't see the conversation, so always pass as the argument what they want: "online" if real people are about to use it, "change" with what was added and the changed files if you know them, or the part to check.
+description: Use when someone who can't easily read code asks whether an app or a change an AI made is okay, safe to share, or really finished, asks what they should check themselves, wants only a new change checked, or is about to let real people use the app. This skill can't see the conversation, so always say in the argument what they want, such as "online" if real people are about to use it, "change" with what was added and the changed files if you know them, or the part to check.
 argument-hint: "[folder or part | change: what was added | online]"
 context: fork
 background: false
