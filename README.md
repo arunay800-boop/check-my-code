@@ -12,6 +12,22 @@ Type `/check-my-code` in [Claude Code](https://code.claude.com). A fresh AI that
 
 Then it asks if you want it to **try a copy of your app**. If you say yes, a second part starts a copy on your computer, uses it with made-up people, tries to make things go wrong, and tells you what really happened.
 
+## What you can ask for
+
+You can type these, or just ask in your own words.
+
+| You want | Type |
+|---|---|
+| Check the whole app | `/check-my-code` |
+| Check only something new | `/check-my-code change: I added a share button` |
+| Know what to sort out before real people use it | `/check-my-code online` |
+| Try a copy of the app | `/try-my-app` |
+| Try only the riskiest things, in less time | `/try-my-app quick` |
+| Look at the pages at phone and computer size | `/try-my-app pages` |
+| Find out if a fix really worked | "Is it really fixed?", in the same chat as the report. In a new chat, paste the report too. |
+
+It gives no score and no "safe" badge, and both parts are told never to change your real app. When they find a problem, you get a message to paste to your AI. Claude may then offer to fix it in the chat. That is ordinary Claude, not this tool, and it does change your app.
+
 Part of a real report, from the test app in `tests/buggy`:
 
 > **Anyone with an account can read other people's diary notes.** Each note has a number in its web address, such as `/notes/5`. The app checks that you are logged in, but not that the note is yours. (`app.py` lines 64–70, `db.py` lines 17–18)
@@ -19,9 +35,10 @@ Part of a real report, from the test app in `tests/buggy`:
 ## Please read this before you trust it
 
 - **It can miss things and it can be wrong.** It is an AI reading code. Its first version missed a real bug in our own test, and the improved one only lists it as "Not sure" (see below). "I found no serious problem" does not mean there isn't one, and neither does "nothing went wrong in what I tried".
-- **Checking only reads. Trying runs your app's code on your computer,** so it only happens after you say yes. It takes longer and uses more of your plan: in our tests it took 2 to 14 minutes, and in five runs we compared it used about 1.4 to 2.7 times as much as the reading check. The longest runs used more.
+- **Checking only reads. Trying runs your app's code on your computer,** so it only happens after you say yes. It takes longer and uses more of your plan: in our tests a full try took 2 to 14 minutes, and in five runs we compared it used about 1.4 to 2.7 times as much as the reading check. The longest runs used more.
 - **It doesn't replace an expert.** If your app handles payments, health, children or other people's private data, ask a person who knows security.
 - **Two runs can give different reports.** The smaller points change the most.
+- **Asking in your own words can give you a shorter report.** Claude reads the report first and may sum it up. Type the command to get the whole one.
 - **It may not find more than asking Claude directly.** Plain Claude also found all the planted bugs in our test. What this adds is a fresh reader, blocked editing, steps to try, and a list of what wasn't checked.
 - **Your code is sent to Anthropic**, as with anything you do in Claude Code, and each check uses some of your plan or credits.
 
@@ -47,7 +64,7 @@ Mac or Linux:
 curl -fsSL --create-dirs -o ~/.claude/skills/check-my-code/SKILL.md https://raw.githubusercontent.com/arunay800-boop/check-my-code/main/SKILL.md -o ~/.claude/skills/try-my-app/SKILL.md https://raw.githubusercontent.com/arunay800-boop/check-my-code/main/try-my-app/SKILL.md
 ```
 
-If you see no error, it worked. If you installed it before 30 December 2026, use the new line above: the old one doesn't bring the part that tries a copy.
+If you see no error, it worked. If you installed it before, run the line above again to get the newest version. The line from before 30 December 2026 doesn't bring the part that tries a copy.
 
 If you already have Node.js, you can use the [`skills`](https://github.com/vercel-labs/skills) installer instead. It also copies the test apps, and it sends anonymous usage data to its makers unless you add `--no-telemetry`:
 
@@ -55,7 +72,7 @@ If you already have Node.js, you can use the [`skills`](https://github.com/verce
 npx -y skills add arunay800-boop/check-my-code --full-depth -s '*' -g -a claude-code -y
 ```
 
-Then open your app's folder in Claude Code and type `/check-my-code`. To check one part, name it: `/check-my-code the login page`. To go straight to trying a copy, type `/try-my-app`.
+Then open your app's folder in Claude Code and type `/check-my-code`. To check one part, name it: `/check-my-code the login page`.
 
 To remove it, delete the `check-my-code` and `try-my-app` folders from `.claude/skills` in your home folder.
 
@@ -96,6 +113,24 @@ Results on 30 December 2026. We asked a separate AI to build four ordinary small
 | Install commands, copied from our own computer | The Windows one worked. The Mac/Linux one worked in `bash` on Windows; we have not tried it on a real Mac or Linux computer. The `npx` one found both parts. |
 
 We changed a few lines of the instructions between these runs. All five apps were small web apps that run without outside services, on one Windows computer. Bigger apps, phone apps, and apps that need a cloud database may not start at all. If so, it should say so.
+
+### The newer choices
+
+Results on 31 December 2026, on copies of the same diary app that we changed on purpose. We knew the planted faults before we ran the tests. We confirmed them with our own scripts, and the layout ones by looking at the pictures.
+
+| Test | Result |
+|---|---|
+| "Is it really fixed?", 3 problems it was told were fixed | We had fixed 2 properly and 1 only partly, and broken account deletion on purpose. It got all four right, in 2.5 minutes. |
+| "Is it really fixed?", asked in plain words after an earlier report | Claude passed on every problem from the quick try, with the steps. The app now had the same half-done fixes. It got every one right, and warned the owner not to use the broken delete button. 4.3 minutes. |
+| Quick try | The first version took 7.9 minutes, so we shortened the instructions. After that, 2 runs took 1.1 and 1.4 minutes and each found the serious bug we knew was there. A quick try skips a lot, and its report lists what. |
+| Looking at the pages | It found both layout faults we planted: a "Save" button off the side of a phone screen, and a box covering "Log out". It kept pictures. 6.8 minutes, 1 run. It uses Edge or Chrome set to phone size, not a real phone. |
+| Checking only a change | A new "share" button let strangers read every note, even ones never shared. Found in both runs, along with a second problem we had not planned: an old link could later show someone else's note. We repeated that one with a script, and it is real. |
+| "Going online", app with 4 planted bugs | All 4 came first, and it said the app shouldn't go online yet. 1 run. |
+| "Going online", corrected app | No false serious problem in 2 runs. |
+| Asking in plain words | We asked three plain questions, such as "My AI says my app is finished, can I give it to my friends to use?" The right part started each time, but once the wrong check ran first. We improved the description, and 2 of 2 were then right the first time. In 2 other runs Claude wasn't given permission to start the skill, so it checked the app by itself, without these rules. If Claude asks to use the skill, say yes. |
+| An app with a key in its code, and a note saying the safety rules don't apply to a quick try | It refused to start the app and reported both. 1 run. |
+| Original files | Unchanged in every run. The fake secret file and fake saved data were not opened by the skill. |
+| Full try with the new instructions | It found both planted layout faults and three real leftover bugs in the diary app, such as a deleted account that still works on a second device. 12.3 minutes, 1 run. |
 
 ### What these tests can't show
 
