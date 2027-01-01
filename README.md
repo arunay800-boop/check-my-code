@@ -20,6 +20,7 @@ You can type these, or just ask in your own words.
 |---|---|
 | Check the whole app | `/check-my-code` |
 | Check only something new | `/check-my-code change: I added a share button` |
+| Check a big app bit by bit | `/check-my-code`, then copy the line it gives you for the next part |
 | Know what to sort out before real people use it | `/check-my-code online` |
 | Try a copy of the app | `/try-my-app` |
 | Try only the riskiest things, in less time | `/try-my-app quick` |
@@ -37,6 +38,7 @@ Part of a real report, from the test app in `tests/buggy`:
 - **It can miss things and it can be wrong.** It is an AI reading code. Its first version missed a real bug in our own test, and the improved one only lists it as "Not sure" (see below). "I found no serious problem" does not mean there isn't one, and neither does "nothing went wrong in what I tried".
 - **Checking only reads. Trying runs your app's code on your computer,** so it only happens after you say yes. It takes longer and uses more of your plan: in our tests a full try took 2 to 14 minutes, and in five runs we compared it used about 1.4 to 2.7 times as much as the reading check. The longest runs used more.
 - **It doesn't replace an expert.** If your app handles payments, health, children or other people's private data, ask a person who knows security.
+- **One check can't read a big app in full.** It tells you how many files it read, lists the parts it didn't, and gives you a line to check the next one. Each part is another check, and checks of a big app use much more of your plan: about 15 to 30 times as much as our small diary app.
 - **Two runs can give different reports.** The smaller points change the most.
 - **Asking in your own words can give you a shorter report.** Claude reads the report first and may sum it up. Type the command to get the whole one.
 - **It may not find more than asking Claude directly.** Plain Claude also found all the planted bugs in our test. What this adds is a fresh reader, blocked editing, steps to try, and a list of what wasn't checked.
@@ -132,9 +134,25 @@ Results on 31 December 2026, on copies of the same diary app that we changed on 
 | Original files | Unchanged in every run. The fake secret file and fake saved data were not opened by the skill. |
 | Full try with the new instructions | It found both planted layout faults and three real leftover bugs in the diary app, such as a deleted account that still works on a second device. 12.3 minutes, 1 run. |
 
+### Big apps
+
+Results from 31 December 2026 and 1 January 2027. We used two apps: a clinic app we made with a script (227 code files, mostly near copies of each other, 6 planted bugs), and a copy of a real open-source assistant (about 850 code files, all different, 5 planted bugs).
+
+| Test | Result |
+|---|---|
+| Clinic app, before we changed anything, 2 runs | All 6 found both times |
+| Real big app, before we changed anything, 2 runs | 5 of 5 found in one run, only 2 of 5 in the other. It said it had read a small part, but not exactly how much, or how to check the rest. |
+| Real big app, new version, first check, 2 runs | 4 of 5 and 2 of 5. **So one check of a big app can still miss most of what is there.** The new version doesn't change that. It shows you what is left. |
+| The next parts, after the run that found 2 | We checked three more parts: 43, 43 and 39 files. Each check found one more planted bug, so all 5 were found after four checks. We chose two of those parts because we knew a bug was there. Without knowing, it could take about 20 checks to get through the whole app. |
+| Are its counts true? | We compared them with the log of what was opened. 101 and 62 files read in full: exact. 43 of 43, 43 of 43 and 39 of 39 in the parts: exact. On the clinic app it said 47, and the log shows 49. |
+| Saying "check the next part" in the same chat | It picked the right part by itself, read all 36 files, and said that 83 of 227 had now been read. 1 run. |
+| Clinic app and both small apps, new version, 1 run each | All 6 and all 4 planted bugs found. No false serious problem in the corrected app. |
+
+We didn't check whether the other problems it reported in the real big app are all real.
+
 ### What these tests can't show
 
-This is a small test: a few runs on small apps. It shows the tool works as described, not how often it will be right on yours. When you test it, copy the app to a folder with a neutral name first, so "buggy" doesn't give the answer away.
+This is a small test: a few runs, mostly on small apps. It shows the tool works as described, not how often it will be right on yours. When you test it, copy the app to a folder with a neutral name first, so "buggy" doesn't give the answer away.
 
 ## Licence
 
