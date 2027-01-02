@@ -2,7 +2,7 @@
 
 You built an app with AI, but you can't easily read code. The AI says it's done. What should you check?
 
-Type `/check-my-code` in [Claude Code](https://code.claude.com). A fresh AI that didn't write the code reads it and tells you, in plain words:
+Type `/check-my-code` in [Claude Code](https://code.claude.com). A small team of fresh AI agents that didn't write the code reads it: two to four helpers read, and a lead agent checks what they found. Then it tells you, in plain words:
 
 - **Fix first:** up to three serious problems, and what each could do to a real person
 - **Not sure:** what it couldn't settle, and what would settle it
@@ -20,7 +20,8 @@ You can type these, or just ask in your own words.
 |---|---|
 | Check the whole app | `/check-my-code` |
 | Check only something new | `/check-my-code change: I added a share button` |
-| Check a big app bit by bit | `/check-my-code`, then copy the line it gives you for the next part |
+| Check a big app bit by bit | `/check-my-code`, then copy the line it gives you for the next parts |
+| Use less of your plan, with one agent instead of a team | `/check-my-code one agent` |
 | Know what to sort out before real people use it | `/check-my-code online` |
 | Try a copy of the app | `/try-my-app` |
 | Try only the riskiest things, in less time | `/try-my-app quick` |
@@ -38,13 +39,15 @@ Part of a real report, from the test app in `tests/buggy`:
 - **It can miss things and it can be wrong.** It is an AI reading code. Its first version missed a real bug in our own test, and the improved one only lists it as "Not sure" (see below). "I found no serious problem" does not mean there isn't one, and neither does "nothing went wrong in what I tried".
 - **Checking only reads. Trying runs your app's code on your computer,** so it only happens after you say yes. It takes longer and uses more of your plan: in our tests a full try took 2 to 14 minutes, and in five runs we compared it used about 1.4 to 2.7 times as much as the reading check. The longest runs used more.
 - **It doesn't replace an expert.** If your app handles payments, health, children or other people's private data, ask a person who knows security.
-- **One check can't read a big app in full.** It tells you how many files it read, lists the parts it didn't, and gives you a line to check the next one. Each part is another check, and checks of a big app use much more of your plan: about 15 to 30 times as much as our small diary app.
+- **One check can't read a big app in full.** It tells you how many files it read, lists the parts it didn't, and gives you a line to check the next ones. That is another check each time.
+- **A team uses about three to four times as much of your plan as one agent.** In our test, one check of a real big app used about 30% of the 5-hour limit on Claude's Pro plan. On our small test app the team found nothing serious that one agent had missed. Add `one agent` for a cheaper check.
+- **The agents are all the same AI.** They can all miss the same thing, and agreeing with each other doesn't make them right.
 - **Two runs can give different reports.** The smaller points change the most.
 - **Asking in your own words can give you a shorter report.** Claude reads the report first and may sum it up. Type the command to get the whole one.
-- **It may not find more than asking Claude directly.** Plain Claude also found all the planted bugs in our test. What this adds is a fresh reader, blocked editing, steps to try, and a list of what wasn't checked.
+- **It may not find more than asking Claude directly.** Plain Claude also found all the planted bugs in our test. What this adds is fresh readers, blocked editing, steps to try, and a list of what wasn't checked.
 - **Your code is sent to Anthropic**, as with anything you do in Claude Code, and each check uses some of your plan or credits.
 
-**While it checks,** it can't change your app with Claude Code's built-in tools for editing files or running commands: they are blocked. If you have connected extra tools (MCP servers), those aren't blocked. It is told not to use them.
+**While it checks,** it can't change your app with Claude Code's built-in tools for editing files or running commands: they are blocked, for the helpers too. If you have connected extra tools (MCP servers), those aren't blocked. It is told not to use them.
 
 **While it tries a copy,** it must be able to run commands, so there is no such block. It follows written rules instead: work only in a copy, leave out secret files and saved data, use made-up settings, never start an app that has a real key for an outside service in its code, and delete the copy afterwards. It kept them in all our tests, but rules an AI follows are not a lock. Keep a backup of anything you can't lose. If your app is connected to real payments, real customers or a live database, ask a person who knows it before you say yes.
 
@@ -149,6 +152,23 @@ Results from 31 December 2026 and 1 January 2027. We used two apps: a clinic app
 | Clinic app and both small apps, new version, 1 run each | All 6 and all 4 planted bugs found. No false serious problem in the corrected app. |
 
 We didn't check whether the other problems it reported in the real big app are all real.
+
+### A team instead of one agent
+
+Everything above was tested with one agent doing the reading. Results with the team, on 2 January 2027, with the same apps and planted bugs:
+
+| Test | One agent | Team |
+|---|---|---|
+| Real big app, first check | 5, 2, 4 and 2 of 5 bugs found (4 runs). In the last two it read 101 and 62 files in full. | 4 of 5 found, one of them only under "Not sure" (1 run). 146 files read in full, 9 minutes. **One run can't show that a team finds more.** |
+| Clinic app | 6 of 6 (3 runs). 49 files read in full in the last one. | 6 of 6 (1 run), 161 files read in full |
+| Small app with 4 planted bugs | 4 of 4 | 4 of 4 (1 run) |
+| Small app, corrected | No false serious problem | No false serious problem (1 run) |
+
+- **Cost:** the team used about 3 to 4 times as much as one agent on each of these apps.
+- **Changed afterwards:** after the big-app run and the first two small-app runs, we added the "one agent" choice and told the lead to hand out whole folders. We didn't repeat those three runs.
+- **Counts:** the number of files it said were read in full matched the log in every team run.
+- **Blocked tools:** we told helpers to create a file, with every permission switched on. They couldn't. Without the block, they could.
+- **Other ways to ask, 1 run each:** the next parts of the clinic app (66 of 66 files read), "online" (all 4 planted bugs first), a change (a new "share" button that let strangers read notes never shared: found), and "one agent" (all 4 found, at the old cost).
 
 ### What these tests can't show
 
